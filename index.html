@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="パッとnavi プロモーション画像ジェネレーター - ビジネス向けプロモーション画像を簡単作成">
+    <title>パッとnavi 画像ジェネレーター</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header" id="app-header">
+        <div class="header-inner">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" width="32" height="32">
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00A7D0"/>
+                            <stop offset="100%" style="stop-color:#4FB5D6"/>
+                        </linearGradient>
+                    </defs>
+                    <rect rx="8" width="32" height="32" fill="url(#logo-grad)"/>
+                    <path d="M8 10h16v2H8zM8 15h12v2H8zM8 20h14v2H8z" fill="white" opacity="0.9"/>
+                    <circle cx="24" cy="22" r="4" fill="#F1B530"/>
+                    <path d="M22.5 22l1 1 2-2.5" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1 class="logo-text">パッとnavi <span class="logo-sub">画像ジェネレーター</span></h1>
+            </div>
+            <button class="btn-help" id="btn-help" title="ヘルプ">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M7.5 7.5a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3.5M10 15v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main" id="app-main">
+        <!-- Preview Panel -->
+        <section class="preview-panel" id="preview-panel">
+            <div class="preview-phone-frame" id="preview-frame">
+                <div class="phone-notch"></div>
+                <canvas id="preview-canvas" width="1080" height="1920"></canvas>
+                <div class="upload-overlay" id="upload-overlay">
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 64 64" width="64" height="64">
+                            <circle cx="32" cy="32" r="30" fill="none" stroke="#00A7D0" stroke-width="2" stroke-dasharray="8 4" opacity="0.5"/>
+                            <path d="M32 20v24M20 32l12-12 12 12" stroke="#00A7D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p class="upload-text">メイン画像をアップロード</p>
+                        <p class="upload-hint">ドラッグ＆ドロップ または クリック</p>
+                        <input type="file" id="image-input" accept="image/*" hidden>
+                    </div>
+                </div>
+            </div>
+            <div class="preview-actions">
+                <button class="btn-action btn-reupload" id="btn-reupload" disabled>
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M3 9a6 6 0 0 1 11.2-3M15 9a6 6 0 0 1-11.2 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M14 3v3h-3M4 15v-3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    画像を変更
+                </button>
+                <button class="btn-action btn-download" id="btn-download" disabled>
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M9 3v9M5 9l4 4 4-4M3 14h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    ダウンロード
+                </button>
+            </div>
+        </section>
+
+        <!-- Settings Panel -->
+        <section class="settings-panel" id="settings-panel">
+            <!-- Tab Navigation -->
+            <nav class="settings-tabs" id="settings-tabs">
+                <button class="tab-btn active" data-tab="tab-background" id="tab-btn-bg">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M2 12l4-4 3 3 3-5 4 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>背景</span>
+                </button>
+                <button class="tab-btn" data-tab="tab-badge" id="tab-btn-badge">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M9 1l2.5 5 5.5.8-4 3.9 1 5.3L9 13.5 4 16l1-5.3-4-3.9 5.5-.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                    <span>バッジ</span>
+                </button>
+                <button class="tab-btn" data-tab="tab-text" id="tab-btn-text">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M3 4h12M9 4v11M6 15h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>テキスト</span>
+                </button>
+                <button class="tab-btn" data-tab="tab-color" id="tab-btn-color">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="9" cy="5" r="2" fill="currentColor"/>
+                        <circle cx="5.5" cy="11" r="2" fill="currentColor" opacity="0.6"/>
+                        <circle cx="12.5" cy="11" r="2" fill="currentColor" opacity="0.3"/>
+                    </svg>
+                    <span>カラー</span>
+                </button>
+                <button class="tab-btn" data-tab="tab-deco" id="tab-btn-deco">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M9 1l1 3 3-1-1 3 3 1-3 1 1 3-3-1-1 3-1-3-3 1 1-3-3-1 3-1-1-3 3 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                    </svg>
+                    <span>デコ</span>
+                </button>
+            </nav>
+
+            <!-- Tab Contents -->
+            <div class="tab-contents">
+                <!-- Background Tab -->
+                <div class="tab-content active" id="tab-background">
+                    <h2 class="section-title">背景スタイル</h2>
+                    <div class="style-grid" id="bg-style-grid">
+                        <button class="style-card active" data-style="none" id="bg-none">
+                            <div class="style-preview style-none">
+                                <div class="sp-img"></div>
+                            </div>
+                            <span>なし</span>
+                        </button>
+                        <button class="style-card" data-style="gradient" id="bg-gradient">
+                            <div class="style-preview style-gradient">
+                                <div class="sp-img"></div>
+                                <div class="sp-grad"></div>
+                            </div>
+                            <span>グラデーション</span>
+                        </button>
+                        <button class="style-card" data-style="frame-white" id="bg-frame-white">
+                            <div class="style-preview style-frame-white">
+                                <div class="sp-img sp-framed"></div>
+                            </div>
+                            <span>フレーム白</span>
+                        </button>
+                        <button class="style-card" data-style="frame-round" id="bg-frame-round">
+                            <div class="style-preview style-frame-round">
+                                <div class="sp-img sp-rounded"></div>
+                            </div>
+                            <span>フレーム丸角</span>
+                        </button>
+                        <button class="style-card" data-style="split" id="bg-split">
+                            <div class="style-preview style-split">
+                                <div class="sp-img sp-half"></div>
+                                <div class="sp-bottom"></div>
+                            </div>
+                            <span>分割</span>
+                        </button>
+                        <button class="style-card" data-style="blur" id="bg-blur">
+                            <div class="style-preview style-blur">
+                                <div class="sp-img sp-blur-bg"></div>
+                                <div class="sp-img sp-center"></div>
+                            </div>
+                            <span>ぼかし背景</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Badge Tab -->
+                <div class="tab-content" id="tab-badge">
+                    <h2 class="section-title">バッジ</h2>
+                    <div class="badge-grid" id="badge-grid">
+                        <button class="badge-btn active" data-badge="none">なし</button>
+                        <button class="badge-btn" data-badge="new">NEW</button>
+                        <button class="badge-btn" data-badge="sale">SALE</button>
+                        <button class="badge-btn" data-badge="open">OPEN</button>
+                        <button class="badge-btn" data-badge="limited">期間限定</button>
+                        <button class="badge-btn" data-badge="recommend">おすすめ</button>
+                        <button class="badge-btn" data-badge="popular">人気No.1</button>
+                        <button class="badge-btn" data-badge="first">初回限定</button>
+                    </div>
+
+                    <h2 class="section-title mt-24">バッジ位置</h2>
+                    <div class="position-grid" id="badge-position-grid">
+                        <button class="pos-btn active" data-pos="top-left">左上</button>
+                        <button class="pos-btn" data-pos="top-right">右上</button>
+                        <button class="pos-btn" data-pos="bottom-left">左下</button>
+                        <button class="pos-btn" data-pos="bottom-right">右下</button>
+                    </div>
+
+                    <h2 class="section-title mt-24">バッジ形状</h2>
+                    <div class="position-grid" id="badge-shape-grid">
+                        <button class="pos-btn active" data-shape="ribbon">リボン</button>
+                        <button class="pos-btn" data-shape="circle">丸型</button>
+                        <button class="pos-btn" data-shape="rect">角型</button>
+                    </div>
+                </div>
+
+                <!-- Text Tab -->
+                <div class="tab-content" id="tab-text">
+                    <h2 class="section-title">見出しテキスト</h2>
+                    <input type="text" class="text-input" id="heading-input" placeholder="例: 春の特別キャンペーン" maxlength="20">
+                    <div class="char-count"><span id="heading-count">0</span>/20</div>
+
+                    <h2 class="section-title mt-24">サブテキスト</h2>
+                    <input type="text" class="text-input" id="subtext-input" placeholder="例: 今だけ最大50%OFF！" maxlength="40">
+                    <div class="char-count"><span id="subtext-count">0</span>/40</div>
+
+                    <h2 class="section-title mt-24">テキスト位置</h2>
+                    <div class="position-grid" id="text-position-grid">
+                        <button class="pos-btn" data-textpos="top">上部</button>
+                        <button class="pos-btn active" data-textpos="center">中央</button>
+                        <button class="pos-btn" data-textpos="bottom">下部</button>
+                    </div>
+
+                    <h2 class="section-title mt-24">テキストスタイル</h2>
+                    <div class="position-grid" id="text-style-grid">
+                        <button class="pos-btn active" data-textstyle="shadow">影付き</button>
+                        <button class="pos-btn" data-textstyle="outline">縁取り</button>
+                        <button class="pos-btn" data-textstyle="band">帯背景</button>
+                    </div>
+
+                    <h2 class="section-title mt-24">フォントサイズ</h2>
+                    <div class="slider-group">
+                        <input type="range" class="range-slider" id="font-size-slider" min="32" max="96" value="56">
+                        <span class="slider-value" id="font-size-value">56px</span>
+                    </div>
+                </div>
+
+                <!-- Color Tab -->
+                <div class="tab-content" id="tab-color">
+                    <h2 class="section-title">カラーテーマ</h2>
+                    <div class="color-grid" id="color-grid">
+                        <button class="color-card active" data-theme="cyan" id="theme-cyan">
+                            <div class="color-swatch" style="background: linear-gradient(135deg, #00A7D0, #4FB5D6)"></div>
+                            <span>シアン</span>
+                        </button>
+                        <button class="color-card" data-theme="gold" id="theme-gold">
+                            <div class="color-swatch" style="background: linear-gradient(135deg, #F1B530, #F8C64F)"></div>
+                            <span>ゴールド</span>
+                        </button>
+                        <button class="color-card" data-theme="pink" id="theme-pink">
+                            <div class="color-swatch" style="background: linear-gradient(135deg, #E4588E, #F08BAE)"></div>
+                            <span>ピンク</span>
+                        </button>
+                        <button class="color-card" data-theme="green" id="theme-green">
+                            <div class="color-swatch" style="background: linear-gradient(135deg, #60A331, #8BC34A)"></div>
+                            <span>グリーン</span>
+                        </button>
+                        <button class="color-card" data-theme="dark" id="theme-dark">
+                            <div class="color-swatch" style="background: linear-gradient(135deg, #2B2D2F, #4A4A4A)"></div>
+                            <span>ダーク</span>
+                        </button>
+                        <button class="color-card" data-theme="white" id="theme-white">
+                            <div class="color-swatch swatch-white" style="background: linear-gradient(135deg, #FFFFFF, #F0F0F0)"></div>
+                            <span>ホワイト</span>
+                        </button>
+                    </div>
+
+                    <h2 class="section-title mt-24">テキストカラー</h2>
+                    <div class="color-grid" id="text-color-grid">
+                        <button class="color-card small active" data-textcolor="#FFFFFF">
+                            <div class="color-swatch swatch-white" style="background: #FFFFFF"></div>
+                            <span>白</span>
+                        </button>
+                        <button class="color-card small" data-textcolor="#2B2D2F">
+                            <div class="color-swatch" style="background: #2B2D2F"></div>
+                            <span>黒</span>
+                        </button>
+                        <button class="color-card small" data-textcolor="#F1B530">
+                            <div class="color-swatch" style="background: #F1B530"></div>
+                            <span>金</span>
+                        </button>
+                        <button class="color-card small" data-textcolor="#FF4D6A">
+                            <div class="color-swatch" style="background: #FF4D6A"></div>
+                            <span>赤</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Decoration Tab -->
+                <div class="tab-content" id="tab-deco">
+                    <h2 class="section-title">デコレーション</h2>
+                    <div class="deco-list" id="deco-list">
+                        <label class="deco-toggle" id="deco-sparkle-toggle">
+                            <input type="checkbox" id="deco-sparkle" data-deco="sparkle">
+                            <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                            <div class="deco-info">
+                                <span class="deco-name">✨ キラキラ</span>
+                                <span class="deco-desc">星型パーティクルを散りばめます</span>
+                            </div>
+                        </label>
+                        <label class="deco-toggle" id="deco-dots-toggle">
+                            <input type="checkbox" id="deco-dots" data-deco="dots">
+                            <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                            <div class="deco-info">
+                                <span class="deco-name">⚪ ドット装飾</span>
+                                <span class="deco-desc">丸ドットパターンを配置します</span>
+                            </div>
+                        </label>
+                        <label class="deco-toggle" id="deco-lines-toggle">
+                            <input type="checkbox" id="deco-lines" data-deco="lines">
+                            <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                            <div class="deco-info">
+                                <span class="deco-name">〰️ ラインアクセント</span>
+                                <span class="deco-desc">装飾ラインを追加します</span>
+                            </div>
+                        </label>
+                        <label class="deco-toggle" id="deco-confetti-toggle">
+                            <input type="checkbox" id="deco-confetti" data-deco="confetti">
+                            <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                            <div class="deco-info">
+                                <span class="deco-name">🎊 紙吹雪</span>
+                                <span class="deco-desc">カラフルな紙吹雪エフェクト</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <h2 class="section-title mt-24">フィルター</h2>
+                    <div class="position-grid" id="filter-grid">
+                        <button class="pos-btn active" data-filter="none">なし</button>
+                        <button class="pos-btn" data-filter="warm">暖色</button>
+                        <button class="pos-btn" data-filter="cool">寒色</button>
+                        <button class="pos-btn" data-filter="vivid">鮮やか</button>
+                    </div>
+
+                    <h2 class="section-title mt-24">明るさ</h2>
+                    <div class="slider-group">
+                        <input type="range" class="range-slider" id="brightness-slider" min="-50" max="50" value="0">
+                        <span class="slider-value" id="brightness-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Help Modal -->
+    <div class="modal-overlay" id="help-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <h2>使い方</h2>
+            <div class="help-steps">
+                <div class="help-step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">
+                        <h3>画像をアップロード</h3>
+                        <p>プレビューエリアにメイン画像をドラッグ＆ドロップ、またはクリックしてファイルを選択します。</p>
+                    </div>
+                </div>
+                <div class="help-step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">
+                        <h3>装飾を選択</h3>
+                        <p>右側のパネルで背景スタイル、バッジ、テキスト、カラー、デコレーションを設定します。</p>
+                    </div>
+                </div>
+                <div class="help-step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">
+                        <h3>ダウンロード</h3>
+                        <p>「ダウンロード」ボタンで1080×1920pxのPNG画像を保存します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
